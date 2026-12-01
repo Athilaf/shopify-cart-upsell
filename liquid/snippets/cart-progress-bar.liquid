@@ -1,0 +1,31 @@
+{%- comment -%}
+  Renders the free-shipping progress bar inside the cart drawer.
+
+  Expects (same shape as a real Shopify theme):
+    - cart.total_price          -> integer cents (Shopify's own cart object)
+    - settings.free_shipping_threshold -> integer cents, theme setting
+
+  `money` is a Shopify-provided filter, not core Liquid — see tests/liquidRendering.test.ts for
+  the standalone shim used to render this snippet outside of a real store.
+{%- endcomment -%}
+{%- liquid
+  assign threshold = settings.free_shipping_threshold | default: 5000
+  assign remaining = threshold | minus: cart.total_price
+  if remaining < 0
+    assign remaining = 0
+  endif
+  assign percent = cart.total_price | times: 100.0 | divided_by: threshold
+  if percent > 100
+    assign percent = 100
+  endif
+-%}
+<div class="cart-shipping-progress" data-percent="{{ percent | round }}">
+  {%- if remaining == 0 -%}
+    <p class="cart-shipping-progress__message">You've unlocked free shipping!</p>
+  {%- else -%}
+    <p class="cart-shipping-progress__message">Add {{ remaining | money }} more for free shipping</p>
+  {%- endif -%}
+  <div class="cart-shipping-progress__bar">
+    <div class="cart-shipping-progress__fill" style="width: {{ percent | round }}%"></div>
+  </div>
+</div>

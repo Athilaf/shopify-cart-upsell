@@ -1,0 +1,17 @@
+{
+  "name": "shopify-cart-upsell",
+  "version": "1.0.0",
+  "description": "Shopify cart drawer: free-shipping progress bar + smart upsell suggestion, with real Liquid snippets rendered and tested headlessly via liquidjs.",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "build": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.5.0",
+    "liquidjs": "^10.14.0",
+    "typescript": "^5.5.4",
+    "vitest": "^4.1.12"
+  },
+  "license": "MIT"
+}

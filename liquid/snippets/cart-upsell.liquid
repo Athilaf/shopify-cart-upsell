@@ -1,0 +1,19 @@
+{%- comment -%}
+  Renders the "add this to get free shipping" upsell slot.
+
+  `upsell_product` is computed server-side (or by the theme's cart JS via cartMath.ts) by picking
+  the cheapest candidate priced at or above the remaining amount — see src/cartMath.ts. This
+  snippet only renders whatever it is handed; it has no pricing logic of its own.
+{%- endcomment -%}
+{%- if upsell_product -%}
+  <div class="cart-upsell" data-product-id="{{ upsell_product.id }}">
+    <p class="cart-upsell__prompt">Add this to reach free shipping:</p>
+    <div class="cart-upsell__product">
+      <span class="cart-upsell__title">{{ upsell_product.title }}</span>
+      <span class="cart-upsell__price">{{ upsell_product.price | money }}</span>
+      <button type="button" class="cart-upsell__add" data-product-id="{{ upsell_product.id }}">
+        Add to cart
+      </button>
+    </div>
+  </div>
+{%- endif -%}
