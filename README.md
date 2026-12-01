@@ -14,11 +14,11 @@ drawer after an add-to-cart.
 ```mermaid
 flowchart TD
     A[Cart total changes] --> B{At or past threshold?}
-    B -- Yes --> C[Show "free shipping unlocked"]
-    B -- No --> D[remaining = threshold - total]
-    D --> E{Any candidate price >= remaining?}
-    E -- Yes --> F[Pick the CHEAPEST qualifying candidate]
-    E -- No --> G[Pick the MOST EXPENSIVE candidate]
+    B -- Yes --> C[Show free shipping unlocked]
+    B -- No --> D[remaining = threshold minus total]
+    D --> E{Any candidate priced at least remaining?}
+    E -- Yes --> F[Pick the cheapest qualifying candidate]
+    E -- No --> G[Pick the most expensive candidate]
     F --> H[Render cart-upsell.liquid]
     G --> H
 ```
